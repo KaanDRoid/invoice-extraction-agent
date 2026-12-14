@@ -1,0 +1,58 @@
+{
+  "data": {
+    "document_type": "delivery_note",
+    "supplier": {
+      "name": "LIBRERIA ESPAXS EDITORIAL",
+      "tax_id": ""
+    },
+    "customer": {
+      "name": "",
+      "tax_id": ""
+    },
+    "document_number": "051663",
+    "issue_date": "1969-05-10",
+    "currency": "ESP",
+    "line_items": [
+      {
+        "description": "Opitz tomos 4-5-7 Reembolso Nota de Suscpcion",
+        "quantity": 3,
+        "unit": "",
+        "unit_price": 2500,
+        "line_total": 7500
+      }
+    ],
+    "prices_include_tax": true,
+    "subtotal": 7500,
+    "tax_rate": null,
+    "tax_amount": null,
+    "total": 7500,
+    "confidence": 0.85,
+    "uncertain_fields": [
+      "issue_date",
+      "customer.name"
+    ]
+  },
+  "checks": [
+    {
+      "name": "required",
+      "passed": true,
+      "detail": "Key fields present"
+    },
+    {
+      "name": "issue_date",
+      "passed": true,
+      "detail": "1969-05-10"
+    },
+    {
+      "name": "line_items[0].line_total",
+      "passed": true,
+      "detail": "Printed: 7500, calculated: 7500.00"
+    },
+    {
+      "name": "total",
+      "passed": true,
+      "detail": "Printed: 7500, calculated: 7500.00"
+    }
+  ],
+  "needs_review": true
+}

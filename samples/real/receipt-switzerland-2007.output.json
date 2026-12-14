@@ -1,0 +1,91 @@
+{
+  "data": {
+    "document_type": "receipt",
+    "supplier": {
+      "name": "Berghotel Grosse Scheidegg",
+      "tax_id": "430 234"
+    },
+    "customer": {
+      "name": "",
+      "tax_id": ""
+    },
+    "document_number": "4572",
+    "issue_date": "2007-07-30",
+    "currency": "CHF",
+    "line_items": [
+      {
+        "description": "Latte Macchiato",
+        "quantity": 2,
+        "unit": "",
+        "unit_price": 4.5,
+        "line_total": 9
+      },
+      {
+        "description": "Gloki",
+        "quantity": 1,
+        "unit": "",
+        "unit_price": 5,
+        "line_total": 5
+      },
+      {
+        "description": "Schweinschnitzel",
+        "quantity": 1,
+        "unit": "",
+        "unit_price": 22,
+        "line_total": 22
+      },
+      {
+        "description": "Chässpätzli",
+        "quantity": 1,
+        "unit": "",
+        "unit_price": 18.5,
+        "line_total": 18.5
+      }
+    ],
+    "prices_include_tax": true,
+    "subtotal": null,
+    "tax_rate": 7.6,
+    "tax_amount": 3.85,
+    "total": 54.5,
+    "confidence": 0.95,
+    "uncertain_fields": []
+  },
+  "checks": [
+    {
+      "name": "required",
+      "passed": true,
+      "detail": "Key fields present"
+    },
+    {
+      "name": "issue_date",
+      "passed": true,
+      "detail": "2007-07-30"
+    },
+    {
+      "name": "line_items[0].line_total",
+      "passed": true,
+      "detail": "Printed: 9, calculated: 9.00"
+    },
+    {
+      "name": "line_items[1].line_total",
+      "passed": true,
+      "detail": "Printed: 5, calculated: 5.00"
+    },
+    {
+      "name": "line_items[2].line_total",
+      "passed": true,
+      "detail": "Printed: 22, calculated: 22.00"
+    },
+    {
+      "name": "line_items[3].line_total",
+      "passed": true,
+      "detail": "Printed: 18.5, calculated: 18.50"
+    },
+    {
+      "name": "total",
+      "passed": true,
+      "detail": "Printed: 54.5, calculated: 54.50"
+    }
+  ],
+  "needs_review": false
+}

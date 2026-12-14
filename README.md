@@ -118,6 +118,8 @@ The `samples/real` folder has two scanned documents from Wikimedia Commons.
 | Swiss restaurant receipt, 2007 | German, CHF, the total already includes 7.6% VAT | All four lines and the total of 54.50 match. `needs_review: false` |
 | Barcelona bookshop *albarán*, 1969 | Handwritten, pesetas, month written as a scribble | Amounts match (3 x 2,500 = 7,500). The model marked the date and customer as uncertain, so `needs_review: true` |
 
+The full output of each run is saved next to the image: [receipt-switzerland-2007.output.json](samples/real/receipt-switzerland-2007.output.json) and [albaran-barcelona-1969.output.json](samples/real/albaran-barcelona-1969.output.json). Both come from `gemini-3.5-flash-lite` and are unedited.
+
 The model's reading can change between runs. On one run of the *albarán* it read the handwritten quantity as 1 instead of 3. The line check then found 1 x 2,500 is not 7,500 and sent the document to review. That is the case the checks are there for.
 
 I also ran three other public scans that are not in the repo: a till receipt from Papua New Guinea with VAT included, a Nigerian transfer receipt and a handwritten delivery note from 1858. The two receipts passed. The 1858 note has no prices and hard handwriting, so the model marked six descriptions as uncertain and it went to review.
