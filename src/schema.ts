@@ -4,7 +4,7 @@ const party = z.object({ name: z.string(), tax_id: z.string() })
 const amount = z.number().nullable()
 
 export const documentSchema = z.object({
-  document_type: z.enum(['invoice', 'delivery_note']),
+  document_type: z.enum(['invoice', 'receipt', 'delivery_note']),
   supplier: party,
   customer: party,
   document_number: z.string(),
@@ -17,6 +17,7 @@ export const documentSchema = z.object({
     unit_price: amount,
     line_total: amount,
   })),
+  prices_include_tax: z.boolean().describe('True when the document says the total already includes tax, e.g. "IVA incluido" or "Incl. MwSt"'),
   subtotal: amount,
   tax_rate: amount.describe('Percentage points, e.g. 21 for 21%'),
   tax_amount: amount,

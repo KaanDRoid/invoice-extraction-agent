@@ -5,9 +5,9 @@
   "properties": {
     "data": {
       "type": "object",
-      "required": ["document_type", "supplier", "customer", "document_number", "issue_date", "currency", "line_items", "subtotal", "tax_rate", "tax_amount", "total", "confidence", "uncertain_fields"],
+      "required": ["document_type", "supplier", "customer", "document_number", "issue_date", "currency", "line_items", "prices_include_tax", "subtotal", "tax_rate", "tax_amount", "total", "confidence", "uncertain_fields"],
       "properties": {
-        "document_type": { "enum": ["invoice", "delivery_note"] },
+        "document_type": { "enum": ["invoice", "receipt", "delivery_note"] },
         "supplier": { "$ref": "#/$defs/party" },
         "customer": { "$ref": "#/$defs/party" },
         "document_number": { "type": "string" },
@@ -27,6 +27,7 @@
             }
           }
         },
+        "prices_include_tax": { "type": "boolean", "description": "True when the printed total already includes tax" },
         "subtotal": { "$ref": "#/$defs/amount" },
         "tax_rate": { "$ref": "#/$defs/amount" },
         "tax_amount": { "$ref": "#/$defs/amount" },
