@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["data", "checks", "needs_review"],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": ["document_type", "supplier", "customer", "document_number", "issue_date", "currency", "line_items", "subtotal", "tax_rate", "tax_amount", "total", "confidence", "uncertain_fields"],
+      "properties": {
+        "document_type": { "enum": ["invoice", "delivery_note"] },
+        "supplier": { "$ref": "#/$defs/party" },
+        "customer": { "$ref": "#/$defs/party" },
+        "document_number": { "type": "string" },
+        "issue_date": { "type": "string", "description": "YYYY-MM-DD, checked after extraction" },
+        "currency": { "type": "string" },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["description", "quantity", "unit", "unit_price", "line_total"],
+            "properties": {
+              "description": { "type": "string" },
+              "quantity": { "$ref": "#/$defs/amount" },
+              "unit": { "type": "string" },
+              "unit_price": { "$ref": "#/$defs/amount" },
+              "line_total": { "$ref": "#/$defs/amount" }
+            }
+          }
+        },
+        "subtotal": { "$ref": "#/$defs/amount" },
+        "tax_rate": { "$ref": "#/$defs/amount" },
+        "tax_amount": { "$ref": "#/$defs/amount" },
+        "total": { "$ref": "#/$defs/amount" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "uncertain_fields": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "passed", "detail"],
+        "properties": {
+          "name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "needs_review": { "type": "boolean" }
+  },
+  "$defs": {
+    "amount": { "type": ["number", "null"] },
+    "party": {
+      "type": "object",
+      "required": ["name", "tax_id"],
+      "properties": {
+        "name": { "type": "string" },
+        "tax_id": { "type": "string" }
+      }
+    }
+  }
+}
