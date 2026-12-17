@@ -151,6 +151,29 @@ The model only writes down what was said: names and the job site as spoken, hour
 | A closed or unknown job site, 0 or over 12 hours, a person listed twice | Asks |
 | "Yesterday" | The date is calculated in code from the message time |
 
+### In Mastra Studio
+
+```sh
+npm run dev
+```
+
+Open http://localhost:4111 and choose **Site assistant**. It plays the WhatsApp side of the flow: start a message with `From: <name>`, paste what the worker wrote, and it answers with the report or the questions. Answer the questions in the next message and it drafts the report again with your answers. The conversation is kept in a local `mastra.db` file.
+
+```text
+From: Paolo
+capo siamo a fici, io e marco 8 ore, poi è venuto un altro ragazzo per 4 ore
+
+-> Quale marco: Marco Rossi o Marco Bianchi? / Chi ha lavorato 4 ore?
+
+marco rossi. il ragazzo era jordi
+
+-> Paolo Verdi 8 h, Marco Rossi 8 h, Jordi Puig 4 h. Rispondi OK per salvare.
+```
+
+The assistant only passes messages to the `draft-site-report` tool and returns its reply. The matching and questions are the same code as the CLI.
+
+### From the command line
+
 ```sh
 npm run report -- --from Paolo samples/messages/colosseo.txt
 npm run report -- --from Jordi --text "Ayer en la obra de Gràcia, Jordi y Lucía 7 horas"
