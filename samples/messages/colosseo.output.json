@@ -1,0 +1,96 @@
+{
+  "message": {
+    "language": "it",
+    "job_site": "Colosseo",
+    "day_offset": 0,
+    "workers": [
+      {
+        "name": "Paolo",
+        "hours": 8
+      },
+      {
+        "name": "Vittoria",
+        "hours": 8
+      },
+      {
+        "name": "Rossana",
+        "hours": 5
+      }
+    ],
+    "work_done": [
+      "completato le demolizioni",
+      "portato via le macerie"
+    ],
+    "equipment": [],
+    "materials": [],
+    "weather": "sole",
+    "issues": [],
+    "uncertain_fields": []
+  },
+  "report": {
+    "date": "2026-12-16",
+    "job_site": {
+      "id": "JS-01",
+      "name": "Colosseo"
+    },
+    "workers": [
+      {
+        "id": "W-01",
+        "name": "Paolo Verdi",
+        "said": "Paolo",
+        "hours": 8
+      },
+      {
+        "id": "W-02",
+        "name": "Vittoria Neri",
+        "said": "Vittoria",
+        "hours": 8
+      },
+      {
+        "id": "W-03",
+        "name": "Roxana Pop",
+        "said": "Rossana",
+        "hours": 5
+      }
+    ],
+    "total_hours": 21,
+    "work_done": [
+      "completato le demolizioni",
+      "portato via le macerie"
+    ],
+    "equipment": [],
+    "materials": [],
+    "weather": "sole",
+    "issues": []
+  },
+  "checks": [
+    {
+      "name": "job_site",
+      "passed": true,
+      "detail": "\"Colosseo\" -> JS-01 Colosseo"
+    },
+    {
+      "name": "date",
+      "passed": true,
+      "detail": "2026-12-16"
+    },
+    {
+      "name": "workers[0]",
+      "passed": true,
+      "detail": "\"Paolo\" -> W-01 Paolo Verdi"
+    },
+    {
+      "name": "workers[1]",
+      "passed": true,
+      "detail": "\"Vittoria\" -> W-02 Vittoria Neri"
+    },
+    {
+      "name": "workers[2]",
+      "passed": true,
+      "detail": "\"Rossana\" -> W-03 Roxana Pop (close spelling)"
+    }
+  ],
+  "questions": [],
+  "reply": "Rapportino Colosseo, 2026-12-16\n- Paolo Verdi: 8 h\n- Vittoria Neri: 8 h\n- Roxana Pop: 5 h\nLavori: completato le demolizioni; portato via le macerie\n\nRispondi OK per salvare.",
+  "status": "ready_to_confirm"
+}

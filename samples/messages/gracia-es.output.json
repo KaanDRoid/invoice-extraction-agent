@@ -1,0 +1,79 @@
+{
+  "message": {
+    "language": "es",
+    "job_site": "Gràcia",
+    "day_offset": -1,
+    "workers": [
+      {
+        "name": "Jordi",
+        "hours": 7
+      },
+      {
+        "name": "Lucía",
+        "hours": 7
+      }
+    ],
+    "work_done": [
+      "Terminamos el alicatado del baño"
+    ],
+    "equipment": [],
+    "materials": [],
+    "weather": "Llovió por la tarde",
+    "issues": [],
+    "uncertain_fields": []
+  },
+  "report": {
+    "date": "2026-12-15",
+    "job_site": {
+      "id": "JS-03",
+      "name": "Gràcia"
+    },
+    "workers": [
+      {
+        "id": "W-06",
+        "name": "Jordi Puig",
+        "said": "Jordi",
+        "hours": 7
+      },
+      {
+        "id": "W-07",
+        "name": "Lucía Martín",
+        "said": "Lucía",
+        "hours": 7
+      }
+    ],
+    "total_hours": 14,
+    "work_done": [
+      "Terminamos el alicatado del baño"
+    ],
+    "equipment": [],
+    "materials": [],
+    "weather": "Llovió por la tarde",
+    "issues": []
+  },
+  "checks": [
+    {
+      "name": "job_site",
+      "passed": true,
+      "detail": "\"Gràcia\" -> JS-03 Gràcia"
+    },
+    {
+      "name": "date",
+      "passed": true,
+      "detail": "2026-12-15"
+    },
+    {
+      "name": "workers[0]",
+      "passed": true,
+      "detail": "\"Jordi\" -> W-06 Jordi Puig"
+    },
+    {
+      "name": "workers[1]",
+      "passed": true,
+      "detail": "\"Lucía\" -> W-07 Lucía Martín"
+    }
+  ],
+  "questions": [],
+  "reply": "Parte de obra Gràcia, 2026-12-15\n- Jordi Puig: 7 h\n- Lucía Martín: 7 h\nTrabajos: Terminamos el alicatado del baño\n\nResponde OK para guardar.",
+  "status": "ready_to_confirm"
+}

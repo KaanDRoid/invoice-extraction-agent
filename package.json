@@ -8,6 +8,7 @@
   "engines": { "node": ">=26" },
   "scripts": {
     "extract": "node --env-file-if-exists=.env src/cli.ts",
+    "report": "node --env-file-if-exists=.env src/report-cli.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

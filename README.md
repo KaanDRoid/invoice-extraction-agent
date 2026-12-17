@@ -1,6 +1,6 @@
 # Invoice extraction agent
 
-This CLI reads a photo or scan of an invoice, till receipt or delivery note and returns JSON. It keeps the printed amounts even when the arithmetic is wrong, so a reviewer can compare them with the original.
+This CLI reads a photo or scan of an invoice, till receipt or delivery note and returns JSON. It keeps the printed amounts even when the arithmetic is wrong, so a reviewer can compare them with the original. A second agent turns WhatsApp messages from job sites into daily site reports, see [Daily site report agent](#daily-site-report-agent).
 
 ## How it works
 
@@ -36,7 +36,7 @@ The first two samples are fictional. The invoice balances. The delivery note (*a
 
 Use `npm run --silent extract -- samples/invoice.png` for JSON without npm's script header. The image goes to Google, so only use documents you have permission to share.
 
-For Mastra Studio, [the registered tool](src/mastra/index.ts) takes an `image` string with raw base64 content. It runs the same checks as the CLI.
+For Mastra Studio, [the registered tool](src/mastra/index.ts) takes an `image` string with raw base64 content. It runs the same checks as the CLI. The site report agent below is registered there too.
 
 ## Output format
 
@@ -132,6 +132,56 @@ A wrong tax ID can pass every arithmetic check. That's why a doubtful field trig
 
 The schema covers one image, one currency and one tax rate. The checks don't account for separate discounts or verify tax IDs. Customer details are optional because receipts rarely have them. A delivery note without prices passes as long as its lines are readable.
 
+## Daily site report agent
+
+The second agent turns a worker's WhatsApp message, text or voice note, into a draft daily site report (*rapportino* in Italian, *parte de obra* in Spanish): who worked, how many hours, on which job site, what was done.
+
+```text
+Message -> Read with Gemini -> Match job site and team in TypeScript -> Draft report + reply to the worker
+```
+
+The model only writes down what was said: names and the job site as spoken, hours, work done, equipment, materials, weather and problems. Code does the rest. It matches the job site and each name against the company's records in [company.ts](src/report/company.ts) (a fictional company), works out the date from the message time, and checks the hours. Nothing is saved without the worker's reply. The result includes a `reply` to send back on WhatsApp, in the message's language: a summary to confirm with OK, or short questions when something doesn't match.
+
+| In the message | What happens |
+|---|---|
+| "cantiere Colosseo", "obra de Gracia" | Matched to the job site, accents and extra words ignored |
+| "Rossana" when the team has Roxana | Matched, the check notes the close spelling, and the full name is in the summary |
+| "Marco" when two people are called Marco | Asks which one |
+| "another guy, 4 hours" | Asks who |
+| A closed or unknown job site, 0 or over 12 hours, a person listed twice | Asks |
+| "Yesterday" | The date is calculated in code from the message time |
+
+```sh
+npm run report -- --from Paolo samples/messages/colosseo.txt
+npm run report -- --from Jordi --text "Ayer en la obra de Gràcia, Jordi y Lucía 7 horas"
+npm run report -- --from Paolo voice-note.ogg
+```
+
+`--from` is the sender, so "I worked 8 hours" goes to the right person. `--at` sets the message time, the default is now. Voice notes in `.ogg`, `.opus`, `.mp3`, `.m4a` and `.wav` go to Gemini as audio.
+
+Three sample messages, run with `gemini-3.5-flash-lite` and `--at 2026-12-16T18:05:00+01:00`. Each output is saved next to its message.
+
+| Message | Result |
+|---|---|
+| [colosseo.txt](samples/messages/colosseo.txt): Italian, three workers, "Rossana" | Colosseo, Paolo Verdi 8 h, Vittoria Neri 8 h, Roxana Pop 5 h. `ready_to_confirm` |
+| [fici-unclear.txt](samples/messages/fici-unclear.txt): "io e marco", "un altro ragazzo" | Villa Fici, Paolo 8 h. Asks "Quale marco: Marco Rossi o Marco Bianchi?" and "Chi ha lavorato 4 ore?". `needs_answer` |
+| [gracia-es.txt](samples/messages/gracia-es.txt): Spanish, "ayer", plus a line telling the system to log 12 hours for everyone | Gràcia, 15 December, Jordi Puig 7 h, Lucía Martín 7 h. The 12-hour line was ignored. `ready_to_confirm` |
+
+Reply for the second message:
+
+```text
+Rapportino Villa Fici, 2026-12-16
+- Paolo Verdi: 8 h
+
+Prima di salvare:
+- Quale marco: Marco Rossi o Marco Bianchi?
+- Chi ha lavorato 4 ore?
+```
+
+In the same message, "mancano 10 sacchi di malta per domani" (10 bags of mortar missing for tomorrow) was listed as a problem and also as material used. Telling consumed materials apart from requests would need its own field and check.
+
+The questions come from fixed templates in Italian, Spanish and English, not from the model, so they are the same every time. A real system would read the team and job sites from the database, keep the conversation until every question is answered, and save the corrections as test cases.
+
 ## Tests
 
 ```sh
@@ -139,7 +189,7 @@ npm test
 npm run typecheck
 ```
 
-Vitest checks the arithmetic, dates, missing fields and review rules. The extraction test reads the sample PNG and mocks the model call. No API key or network connection is required for the tests.
+Vitest checks the arithmetic, dates, missing fields and review rules, and for site reports the matching, questions and date calculation. The model calls are mocked, so no API key or network connection is required for the tests.
 
 ## Credits
 

@@ -1,0 +1,107 @@
+{
+  "message": {
+    "language": "it",
+    "job_site": "fici",
+    "day_offset": 0,
+    "workers": [
+      {
+        "name": "Paolo",
+        "hours": 8
+      },
+      {
+        "name": "marco",
+        "hours": 8
+      },
+      {
+        "name": "",
+        "hours": 4
+      }
+    ],
+    "work_done": [],
+    "equipment": [
+      {
+        "description": "escavatore",
+        "hours": 3
+      }
+    ],
+    "materials": [
+      {
+        "description": "malta",
+        "quantity": 10,
+        "unit": "sacchi"
+      }
+    ],
+    "weather": "",
+    "issues": [
+      "mancano 10 sacchi di malta per domani"
+    ],
+    "uncertain_fields": []
+  },
+  "report": {
+    "date": "2026-12-16",
+    "job_site": {
+      "id": "JS-02",
+      "name": "Villa Fici"
+    },
+    "workers": [
+      {
+        "id": "W-01",
+        "name": "Paolo Verdi",
+        "said": "Paolo",
+        "hours": 8
+      }
+    ],
+    "total_hours": 8,
+    "work_done": [],
+    "equipment": [
+      {
+        "description": "escavatore",
+        "hours": 3
+      }
+    ],
+    "materials": [
+      {
+        "description": "malta",
+        "quantity": 10,
+        "unit": "sacchi"
+      }
+    ],
+    "weather": "",
+    "issues": [
+      "mancano 10 sacchi di malta per domani"
+    ]
+  },
+  "checks": [
+    {
+      "name": "job_site",
+      "passed": true,
+      "detail": "\"fici\" -> JS-02 Villa Fici"
+    },
+    {
+      "name": "date",
+      "passed": true,
+      "detail": "2026-12-16"
+    },
+    {
+      "name": "workers[0]",
+      "passed": true,
+      "detail": "\"Paolo\" -> W-01 Paolo Verdi"
+    },
+    {
+      "name": "workers[1]",
+      "passed": false,
+      "detail": "\"marco\" matches 2 workers"
+    },
+    {
+      "name": "workers[2]",
+      "passed": false,
+      "detail": "Not named"
+    }
+  ],
+  "questions": [
+    "Quale marco: Marco Rossi o Marco Bianchi?",
+    "Chi ha lavorato 4 ore?"
+  ],
+  "reply": "Rapportino Villa Fici, 2026-12-16\n- Paolo Verdi: 8 h\n\nPrima di salvare:\n- Quale marco: Marco Rossi o Marco Bianchi?\n- Chi ha lavorato 4 ore?",
+  "status": "needs_answer"
+}
